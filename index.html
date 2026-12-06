@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פאדל המשמר</title>
+<meta name="description" content="הלו״ז, התוצאות והיומן של קבוצות משמר בליגת הפאדל למקומות עבודה">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="theme-color" content="#203050">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="פאדל המשמר">
+<style>
+:root{--navy:#203050;--navy2:#2b4470;--bg:#f3f5f8;--card:#fff;--fg:#14203a;--muted:#5c6880;--line:#dfe4ec;--gold:#c9a227}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1524;--card:#16203a;--fg:#e8edf6;--muted:#9aa6bd;--line:#26324e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
+header{display:flex;gap:14px;align-items:center}
+header img{width:64px;height:64px;border-radius:14px;flex:none}
+h1{margin:0;font-size:28px;line-height:1.1}
+.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:18px}
+.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:700;border-radius:10px;padding:12px 14px;border:1px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{border-color:#8fa6d6;color:#cfdaf3}}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.teams button{font:inherit;padding:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.teams button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.url{display:flex;gap:6px}
+.url input{flex:1;min-width:0;font:13px ui-monospace,Menlo,Consolas,monospace;direction:ltr;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.url button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:0 12px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin:0}
+ol{margin:0;padding-inline-start:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div><h1>פאדל המשמר</h1><p class="sub">ליגת הפאדל למקומות עבודה · הפועל מחוז תל אביב · 2026/27</p></div>
+  </header>
+
+  <section class="card">
+    <h2>הלו״ז והתוצאות</h2>
+    <a class="btn primary" href="https://claude.ai/artifact/8Zbh33GLjL6jNX9LULsMeh" rel="noopener">כניסה לדף הליגה</a>
+    <p class="note">דף הליגה פתוח למי שהוזמן אליו, עם חשבון Claude (חינמי מספיק). המשחק הבא, התוצאות, האישור הרפואי שלך והתוצאות של הקבוצה.</p>
+  </section>
+
+  <section class="card">
+    <h2>כל המשחקים ביומן שלך</h2>
+    <p class="note">בוחרים קבוצה ולוחצים על היומן שלך. המשחקים מתעדכנים לבד כשהליגה משנה מועד.</p>
+    <div class="teams" id="teams"></div>
+    <div class="row">
+      <a class="btn primary" id="g" rel="noopener">Google Calendar</a>
+      <a class="btn" id="i">אייפון / מק</a>
+    </div>
+    <div class="url"><input id="u" readonly aria-label="כתובת לוח השנה"><button type="button" id="copy">העתקה</button></div>
+    <p class="note">לא נפתח? באייפון: הגדרות ← לוח שנה ← חשבונות ← הוספת חשבון ← אחר ← הוספת לוח שנה מנוי, ומדביקים את הכתובת. ב־Google במחשב: ליד ״לוחות שנה אחרים״ לוחצים + ← ״מכתובת URL״.</p>
+    <p class="note"><b>לא מוחקים משחקים מהיומן.</b> מחיקה מסירה את כל לוח השנה. משחק שבוטל או נדחה מתעדכן לבד.</p>
+  </section>
+
+  <section class="card">
+    <h2>להוסיף למסך הבית</h2>
+    <ol>
+      <li>אייפון (Safari): כפתור השיתוף ← ״הוספה למסך הבית״.</li>
+      <li>אנדרואיד (Chrome): תפריט ⋮ ← ״הוספה למסך הבית״.</li>
+    </ol>
+  </section>
+</div>
+<script>
+const BASE="raw.githubusercontent.com/isashar24-cohen/padel-hamishmar-calendar/main/";
+const teams=[["1","משמר 1"],["2","משמר 2"],["3","משמר 3"],["4","משמר 4"],["5","משמר 5"],["6","משמר 6"],["all","כל המשמר"]];
+let sel=(location.hash.match(/^#team-(\d|all)$/)||[])[1];try{sel=sel||localStorage.getItem("team")||"1"}catch(e){sel=sel||"1"}
+const box=document.getElementById("teams");
+function file(t){return t==="all"?"mishmar-all.ics":"mishmar-"+t+".ics"}
+function draw(){box.replaceChildren();teams.forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.setAttribute("aria-pressed",String(k===sel));b.onclick=()=>{sel=k;try{localStorage.setItem("team",k)}catch(e){};draw()};box.append(b)});
+  document.getElementById("g").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://"+BASE+file(sel));
+  document.getElementById("i").href="webcal://"+BASE+file(sel);
+  document.getElementById("u").value="https://"+BASE+file(sel)}
+document.getElementById("copy").onclick=async()=>{const u=document.getElementById("u");try{await navigator.clipboard.writeText(u.value);document.getElementById("copy").textContent="הועתק"}catch(e){u.select()}};
+draw();
+</script>
+</body>
+</html>
