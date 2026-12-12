@@ -8,12 +8,11 @@ X-WR-TIMEZONE:Asia/Jerusalem
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:h2-7cc9b64b63-m1@mishmar-padel
+UID:h2-4fcdc4f40f-m1@mishmar-padel
 DTSTAMP:20261201T170000Z
 DTSTART:20261201T170000Z
 DTEND:20261201T190000Z
-SUMMARY:פאדל: רשות שדות התעופה - פאדל נגד משמר
-  1
+SUMMARY:פאדל: רשות שדות התעופה 1 נגד משמר 1
 LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
 DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
  ת ערב 2\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
@@ -21,8 +20,7 @@ DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
  ר מ־15 דקות הוא הפסד טכני.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:פאדל: רשות שדות התעופה - פאדל נגד מש
- מר 1
+DESCRIPTION:פאדל: רשות שדות התעופה 1 נגד משמר 1
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT

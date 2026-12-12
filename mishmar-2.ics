@@ -161,12 +161,11 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:h2-b40b68091e-m2@mishmar-padel
+UID:h2-128ead1ccc-m2@mishmar-padel
 DTSTAMP:20270622T160000Z
 DTSTART:20270622T160000Z
 DTEND:20270622T180000Z
-SUMMARY:פאדל: משמר 2 נגד רשות שדות התעופה - פאד
- ל
+SUMMARY:פאדל: משמר 2 נגד רשות שדות התעופה 1
 LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
 DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
  ת ערב 2\, מחזור 11.\nלהגיע עם כרטיס ליגה דיגי
@@ -174,8 +173,7 @@ DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
  ר מ־15 דקות הוא הפסד טכני.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:פאדל: משמר 2 נגד רשות שדות התעופה - פ
- אדל
+DESCRIPTION:פאדל: משמר 2 נגד רשות שדות התעופה 1
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
