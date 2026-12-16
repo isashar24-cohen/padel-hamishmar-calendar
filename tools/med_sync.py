@@ -1,4 +1,5 @@
-# Mirrors each linked roster entry to med/<player code> (medical date + the team's results), as the page does for admins.
+# Mirrors each linked roster entry to med/<player code> (the medical date), as the page does for admins. Team results are
+# public on the page now (collection score), so a player's own record keeps an empty games list.
 # Usage: python3 -I med_sync.py DB_DIR OUT_JSON   (DB_DIR holds official/, coord/, res/ and med/ exported as <doc_id>.json)
 import json, os, re, sys
 UID = re.compile(r"^u_[A-Za-z0-9_-]{10,40}$"); DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$"); PID = re.compile(r"^p[a-z0-9]{4,12}$")
@@ -98,7 +99,7 @@ for k in coord:
     t = "משמר " + k[1:]; tr = team_results(t)
     for x in roster(k):
         if x.get("active") is False or not UID.match(str(x.get("uid") or "")): continue
-        want[x["uid"]] = {"first": x["first"], "last": x["last"], "team": k, "med": x.get("med") if DATE.match(str(x.get("med") or "")) else "", "games": tr}
+        want[x["uid"]] = {"first": x["first"], "last": x["last"], "team": k, "med": x.get("med") if DATE.match(str(x.get("med") or "")) else "", "games": []}
 sets = {u: v for u, v in want.items() if any((med.get(u) or {}).get(f) != v[f] for f in ("first", "last", "team", "med")) or (med.get(u) or {}).get("games", []) != v["games"]}
 dels = [u for u in med if u not in want]
 json.dump({"set": sets, "delete": dels}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)
