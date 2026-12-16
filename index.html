@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>פאדל המשמר</title>
-<meta name="description" content="הלו״ז, התוצאות והיומן של קבוצות משמר בליגת הפאדל למקומות עבודה">
+<meta name="description" content="הלו״ז, התוצאות והטבלאות של קבוצות משמר בליגת הפאדל למקומות עבודה">
+<meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -12,77 +13,134 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="פאדל המשמר">
 <style>
-:root{--navy:#203050;--navy2:#2b4470;--bg:#f3f5f8;--card:#fff;--fg:#14203a;--muted:#5c6880;--line:#dfe4ec;--gold:#c9a227}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1524;--card:#16203a;--fg:#e8edf6;--muted:#9aa6bd;--line:#26324e}}
+:root{--navy:#203050;--bg:#f3f5f8;--card:#fff;--fg:#14203a;--muted:#5c6880;--line:#dfe4ec;--soft:#e8eef8;--win:#17804a;--loss:#b3261e;--gold:#c9a227;--accent:#203050;--onaccent:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1524;--card:#16203a;--fg:#e8edf6;--muted:#9aa6bd;--line:#26324e;--soft:#1d2a48;--win:#5cc98a;--loss:#f2847b;--accent:#8fa6d6;--onaccent:#0e1524}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
-header{display:flex;gap:14px;align-items:center}
-header img{width:64px;height:64px;border-radius:14px;flex:none}
-h1{margin:0;font-size:28px;line-height:1.1}
-.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
-h2{margin:0;font-size:18px}
-.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:700;border-radius:10px;padding:12px 14px;border:1px solid var(--navy);color:var(--navy);background:transparent;cursor:pointer}
-@media (prefers-color-scheme:dark){.btn{border-color:#8fa6d6;color:#cfdaf3}}
-.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.teams button{font:inherit;padding:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-.teams button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.row{display:flex;gap:8px}.row .btn{flex:1}
-.url{display:flex;gap:6px}
+.wrap{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+header{display:flex;gap:12px;align-items:center}
+header img{width:56px;height:56px;border-radius:12px;flex:none}
+h1{margin:0;font-size:26px;line-height:1.1}
+h2{margin:0 0 8px;font-size:18px}
+h3{margin:14px 0 6px;font-size:15px;color:var(--muted)}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:8px 10px;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-pressed="true"]{color:var(--fg);font-weight:700;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.next{background:var(--soft)}
+.next .big{font-size:20px;font-weight:700}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:54px 1fr auto;gap:2px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .d{text-align:center}.row .d b{display:block;font-size:20px;line-height:1.1}.row .d span{font-size:12px;color:var(--muted)}
+.t{display:block}.t.ours{font-weight:700}
+.info{font-size:13px;color:var(--muted)}
+.sc{font-weight:700;font-size:18px;text-align:center}
+.sc small{display:block;font-size:12px;font-weight:400}
+.W{color:var(--win)}.L{color:var(--loss)}
+.mark{display:inline-block;font-size:12px;border-radius:4px;padding:0 6px;background:color-mix(in srgb,var(--loss) 14%,transparent);color:var(--loss)}
+.row.marked .t{text-decoration:line-through}
+.matches{grid-column:2/-1;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin-bottom:8px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 4px;border-top:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:500;border-top:0}
+td.tm,th.tm{text-align:start}
+tr.ours td{background:var(--soft);font-weight:700}
+.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:700;border-radius:10px;padding:11px 14px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.pair{display:flex;gap:8px}.pair .btn{flex:1}
+.url{display:flex;gap:6px;margin-top:8px}
 .url input{flex:1;min-width:0;font:13px ui-monospace,Menlo,Consolas,monospace;direction:ltr;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 .url button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:0 12px;cursor:pointer}
-.note{font-size:13px;color:var(--muted);margin:0}
-ol{margin:0;padding-inline-start:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+ol{margin:0;padding-inline-start:20px;font-size:14px}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img src="icons/icon-192.png" alt="">
-    <div><h1>פאדל המשמר</h1><p class="sub">ליגת הפאדל למקומות עבודה · הפועל מחוז תל אביב · 2026/27</p></div>
+    <div><h1>פאדל המשמר</h1><p class="sub">ליגת הפאדל למקומות עבודה · הפועל מחוז תל אביב · 2026/27</p><p class="sub" id="upd"></p></div>
   </header>
-
-  <section class="card">
-    <h2>הלו״ז והתוצאות</h2>
-    <a class="btn primary" href="https://claude.ai/artifact/8Zbh33GLjL6jNX9LULsMeh" rel="noopener">כניסה לדף הליגה</a>
-    <p class="note">דף הליגה פתוח למי שהוזמן אליו, עם חשבון Claude (חינמי מספיק). המשחק הבא, התוצאות, האישור הרפואי שלך והתוצאות של הקבוצה.</p>
-  </section>
-
-  <section class="card">
-    <h2>כל המשחקים ביומן שלך</h2>
-    <p class="note">בוחרים קבוצה ולוחצים על היומן שלך. המשחקים מתעדכנים לבד כשהליגה משנה מועד.</p>
-    <div class="teams" id="teams"></div>
-    <div class="row">
-      <a class="btn primary" id="g" rel="noopener">Google Calendar</a>
-      <a class="btn" id="i">אייפון / מק</a>
-    </div>
-    <div class="url"><input id="u" readonly aria-label="כתובת לוח השנה"><button type="button" id="copy">העתקה</button></div>
-    <p class="note">לא נפתח? באייפון: הגדרות ← לוח שנה ← חשבונות ← הוספת חשבון ← אחר ← הוספת לוח שנה מנוי, ומדביקים את הכתובת. ב־Google במחשב: ליד ״לוחות שנה אחרים״ לוחצים + ← ״מכתובת URL״.</p>
-    <p class="note"><b>לא מוחקים משחקים מהיומן.</b> מחיקה מסירה את כל לוח השנה. משחק שבוטל או נדחה מתעדכן לבד.</p>
-  </section>
-
-  <section class="card">
-    <h2>להוסיף למסך הבית</h2>
-    <ol>
-      <li>אייפון (Safari): כפתור השיתוף ← ״הוספה למסך הבית״.</li>
-      <li>אנדרואיד (Chrome): תפריט ⋮ ← ״הוספה למסך הבית״.</li>
-    </ol>
-  </section>
+  <nav class="chips" id="teams" aria-label="בחירת קבוצה"></nav>
+  <nav class="tabs" id="tabs" aria-label="לשוניות"></nav>
+  <main id="view"><p class="note">טוען…</p></main>
+  <p class="note">התוצאות הרשמיות הן אלה שבאתר הליגה של הפועל. את פירוט המשחקים רושמים קפטני הקבוצות, והוא מתעדכן כאן בערך פעמיים בשבוע. קפטנים ומנהלים: <a href="https://claude.ai/artifact/8Zbh33GLjL6jNX9LULsMeh" rel="noopener">דף הניהול</a>.</p>
 </div>
 <script>
 const BASE="raw.githubusercontent.com/isashar24-cohen/padel-hamishmar-calendar/main/";
-const teams=[["1","משמר 1"],["2","משמר 2"],["3","משמר 3"],["4","משמר 4"],["5","משמר 5"],["6","משמר 6"],["all","כל המשמר"]];
-let sel=(location.hash.match(/^#team-(\d|all)$/)||[])[1];try{sel=sel||localStorage.getItem("team")||"1"}catch(e){sel=sel||"1"}
-const box=document.getElementById("teams");
-function file(t){return t==="all"?"mishmar-all.ics":"mishmar-"+t+".ics"}
-function draw(){box.replaceChildren();teams.forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.setAttribute("aria-pressed",String(k===sel));b.onclick=()=>{sel=k;try{localStorage.setItem("team",k)}catch(e){};draw()};box.append(b)});
-  document.getElementById("g").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://"+BASE+file(sel));
-  document.getElementById("i").href="webcal://"+BASE+file(sel);
-  document.getElementById("u").value="https://"+BASE+file(sel)}
-document.getElementById("copy").onclick=async()=>{const u=document.getElementById("u");try{await navigator.clipboard.writeText(u.value);document.getElementById("copy").textContent="הועתק"}catch(e){u.select()}};
+const TEAMS=["משמר 1","משמר 2","משמר 3","משמר 4","משמר 5","משמר 6"];
+const DAYS=["א'","ב'","ג'","ד'","ה'","ו'","ש'"],MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const LABEL=["משחק 1","משחק 2","משחק 3"];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const tidy=t=>String(t||"").replace(/\s*-\s*(?=\S)/g," - ").replace(/\s+/g," ").trim();
+const ours=t=>/^משמר \d$/.test(t||"");
+const courtName=c=>c==="פאדל סנטר ראשלצ"?'פאדל סנטר ראשל"צ':tidy(c).replace(/ ?- ?פאדל$/,"");
+const waze=c=>"https://waze.com/ul?navigate=yes&q="+encodeURIComponent(c==="פאדל סנטר ראשלצ"?"פאדל סנטר ראשון לציון":"קאנטרי חולון");
+const when=g=>{const [d,m,y]=g.date.split(".").map(Number);const [hh,mm]=(g.time||"19:00").split(":").map(Number);return new Date(y,m-1,d,hh,mm)};
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let D=null,team=store.get("team","all"),tab=store.get("tab","games");
+if(team!=="all"&&!TEAMS.includes(team))team="all";
+const mine=g=>team==="all"?(ours(g.home)||ours(g.away)):(g.home===team||g.away===team);
+const res=g=>g.result?{...g.result,home:g.official?g.official.home:g.result.home,away:g.official?g.official.away:g.result.away}:g.official?{home:g.official.home,away:g.official.away,tech:g.official.tech?"?":null,m:[]}:null;
+function persp(g){return team!=="all"?team:ours(g.home)?g.home:g.away}
+function chipRow(){const n=$("teams");n.replaceChildren();[["all","כל הקבוצות"],...TEAMS.map(t=>[t,t])].forEach(([k,l])=>{const b=el("button",null,l);b.type="button";b.setAttribute("aria-pressed",String(team===k));b.onclick=()=>{team=k;store.set("team",k);draw()};n.append(b)})}
+function tabRow(){const n=$("tabs");n.replaceChildren();[["games","משחקים"],["results","תוצאות"],["tables","טבלאות"],["cal","יומן"]].forEach(([k,l])=>{const b=el("button",null,l);b.type="button";b.setAttribute("aria-pressed",String(tab===k));b.onclick=()=>{tab=k;store.set("tab",k);draw()};n.append(b)})}
+function matchLines(g,side){const r=g.result;const box=el("div","matches");if(!r)return null;
+  if(r.tech){box.textContent="הפסד טכני של "+tidy(r.tech==="H"?g.home:g.away)+" (3:0)";return box}
+  const f=x=>side==="A"?x.a+"-"+x.h:x.h+"-"+x.a;let any=false;
+  r.m.forEach((m,i)=>{if(!m.w)return;any=true;const l=el("div");l.append(LABEL[i]+": ");if(m.s.length)l.append(el("span","num",m.s.map(f).join("  ")));if(m.tb)l.append(m.s.length?" · טיי־ברייק ":"טיי־ברייק ",el("span","num",f(m.tb)));l.append(" · ",el("span",m.w===side?"W":"L",m.w===side?"ניצחון":"הפסד"));box.append(l)});
+  return any?box:null}
+function gameRow(g,detail){const d=when(g);const row=el("div","row"+(g.mark?" marked":""));const side=g.home===persp(g)?"H":"A";
+  const dc=el("div","d");dc.append(el("b","num",String(d.getDate())),el("span",null,"יום "+DAYS[d.getDay()]));
+  const tm=el("div");[g.home,g.away].forEach(t=>tm.append(el("span","t"+(ours(t)?" ours":""),tidy(t))));
+  const inf=el("div","info");inf.append(el("span","num",g.time||"19:00")," · "+courtName(g.court)+" · מחזור "+g.round);tm.append(inf);
+  if(g.mark){const m=el("div","info");m.append(el("span","mark",g.mark==="cancelled"?"בוטל":"נדחה"),g.mark==="postponed"?" מועד חדש ייקבע על ידי הליגה":"",g.markNote?" · "+g.markNote:"");tm.append(m)}
+  const r=res(g);const sc=el("div","sc");
+  if(r){const us=side==="H"?r.home:r.away,th=side==="H"?r.away:r.home;const o=us>th?"W":us<th?"L":"";sc.className="sc "+o;sc.append(el("span","num",us+":"+th));if(o)sc.append(el("small",null,o==="W"?"ניצחון":"הפסד"))}
+  row.append(dc,tm,sc);if(detail){const ml=matchLines(g,side);if(ml)row.append(ml)}return row}
+function viewGames(v){const now=new Date();const gs=D.games.filter(mine).sort((a,b)=>when(a)-when(b));
+  const up=gs.find(g=>!g.mark&&when(g)>now-3*3600e3);
+  if(up){const c=el("div","card next");const d=when(up);const days=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+    c.append(el("div","info",(team==="all"?"המשחק הבא של משמר":"המשחק הבא של "+team)+" · "+(days===0?"היום":days===1?"מחר":"בעוד "+days+" ימים")));
+    const b=el("div","big");b.append(el("bdi",null,tidy(up.home))," נגד ",el("bdi",null,tidy(up.away)));c.append(b);
+    const m=el("div","info");m.append("יום "+DAYS[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+" · ",el("span","num",up.time||"19:00")," · "+courtName(up.court)+" · ");const a=el("a",null,"ניווט");a.href=waze(up.court);a.target="_blank";a.rel="noopener";m.append(a);c.append(m);v.append(c)}
+  let cur="",L=null;gs.forEach(g=>{const d=when(g);const k=MONTHS[d.getMonth()]+" "+d.getFullYear();if(k!==cur){cur=k;v.append(el("h3",null,k));L=el("div","list");v.append(L)}L.append(gameRow(g,false))});
+  const pend=D.pending.filter(mine);if(pend.length){v.append(el("h3",null,"נדחו, מועד חדש טרם נקבע"));const L2=el("div","list");pend.forEach(g=>{const r=el("div","row");r.style.gridTemplateColumns="1fr";r.append(el("div",null,tidy(g.home)+" נגד "+tidy(g.away)+" · מחזור "+g.round));L2.append(r)});v.append(L2)}}
+function viewResults(v){(team==="all"?TEAMS:[team]).forEach(t=>{const c=el("div","card");c.append(el("h2",null,t));
+  const gs=D.games.filter(g=>(g.home===t||g.away===t)&&res(g)).sort((a,b)=>when(b)-when(a));
+  let w=0,l=0,pf=0,pa=0;gs.forEach(g=>{const r=res(g);const us=g.home===t?r.home:r.away,th=g.home===t?r.away:r.home;pf+=us;pa+=th;if(us>th)w++;else if(us<th)l++});
+  const row=(D.tables[String(gs[0]?gs[0].house:(D.games.find(g=>g.home===t||g.away===t)||{}).house)]||[]).find(x=>x.team===t);
+  const s=el("div","stats");[["מפגשים",gs.length],["ניצחונות",w],["הפסדים",l],["משחקים",pf+":"+pa]].concat(row?[["מקום",row.pos],["נקודות",row.pts]]:[]).forEach(([k,x])=>{const d=el("div");d.append(el("b","num",String(x)),el("span",null,k));s.append(d)});c.append(s);
+  if(!gs.length)c.append(el("p","note","עוד אין תוצאות."));else{const L=el("div","list");const keep=team;team=t;gs.forEach(g=>L.append(gameRow(g,true)));team=keep;c.append(L)}v.append(c)})}
+function viewTables(v){const houses=[...new Set(D.games.filter(mine).map(g=>g.house))].sort();houses.forEach(h=>{const c=el("div","card");c.append(el("h2",null,"בית ערב "+h));
+  const t=el("table");const hd=el("tr");[["#",""],["קבוצה","tm"],["מש׳",""],["נצ׳",""],["הפ׳",""],["נק׳",""]].forEach(([x,cl])=>hd.append(el("th",cl,x)));t.append(hd);
+  (D.tables[String(h)]||[]).forEach(r=>{const tr=el("tr",ours(r.team)?"ours":"");[r.pos,tidy(r.team),r.played,r.w,r.l,r.pts].forEach((x,i)=>{const td=el("td",i===1?"tm":"num",String(x));tr.append(td)});t.append(tr)});
+  c.append(t);v.append(c)});if(!houses.length)v.append(el("p","note","אין טבלה."))}
+function viewCal(v){const file=team==="all"?"mishmar-all.ics":"mishmar-"+team.slice(-1)+".ics";const c=el("div","card");
+  c.append(el("h2",null,"כל המשחקים של "+(team==="all"?"כל קבוצות משמר":team)+" ביומן שלך"),el("p","note","לחיצה אחת, והמשחקים נכנסים ליומן ומתעדכנים לבד כשהליגה משנה מועד. בוחרים קבוצה למעלה."));
+  const p=el("div","pair");const g=el("a","btn primary","Google Calendar");g.href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://"+BASE+file);g.target="_blank";g.rel="noopener";
+  const i=el("a","btn","אייפון / מק");i.href="webcal://"+BASE+file;p.append(g,i);c.append(p);
+  const u=el("div","url");const inp=el("input");inp.readOnly=true;inp.value="https://"+BASE+file;inp.setAttribute("aria-label","כתובת לוח השנה");const cp=el("button",null,"העתקה");cp.type="button";cp.onclick=async()=>{try{await navigator.clipboard.writeText(inp.value);cp.textContent="הועתק"}catch(e){inp.select()}};u.append(inp,cp);c.append(u);
+  c.append(el("p","note","לא נפתח? באייפון: הגדרות ← לוח שנה ← חשבונות ← הוספת חשבון ← אחר ← הוספת לוח שנה מנוי, ומדביקים את הכתובת. ב־Google במחשב: ליד \"לוחות שנה אחרים\" לוחצים + ← \"מכתובת URL\"."));
+  const w=el("p","note");w.append(el("b",null,"לא מוחקים משחקים מהיומן.")," מחיקה מסירה את כל לוח השנה. משחק שבוטל או נדחה מתעדכן לבד.");c.append(w);v.append(c);
+  const h=el("div","card");h.append(el("h2",null,"להוסיף למסך הבית"));const ol=el("ol");ol.append(el("li",null,"אייפון (Safari): כפתור השיתוף ← \"הוספה למסך הבית\"."),el("li",null,"אנדרואיד (Chrome): תפריט ⋮ ← \"הוספה למסך הבית\"."));h.append(ol);v.append(h)}
+function draw(){chipRow();tabRow();const v=$("view");v.replaceChildren();if(!D){v.append(el("p","note","טוען…"));if(tab!=="cal")return}
+  ({games:viewGames,results:viewResults,tables:viewTables,cal:viewCal}[tab]||viewGames)(v)}
+fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;if(d.fetchedAt){const t=new Date(d.fetchedAt);if(!isNaN(t))$("upd").textContent="עודכן מאתר הליגה: "+t.toLocaleDateString("he-IL")+" "+t.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}draw()})
+  .catch(()=>{tab="cal";draw();$("view").prepend(el("p","note","הלו\"ז לא נטען כרגע. היומן זמין."))});
 draw();
 </script>
 </body>
