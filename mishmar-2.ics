@@ -8,23 +8,6 @@ X-WR-TIMEZONE:Asia/Jerusalem
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:h2-6372d43d2f-m2@mishmar-padel
-DTSTAMP:20261203T170000Z
-DTSTART:20261203T170000Z
-DTEND:20261203T190000Z
-SUMMARY:פאדל: פלאפון נגד משמר 2
-LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
-DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
- ת ערב 2\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
- טלי בטלפון ובתלבושת מתאימה. איחור של יות
- ר מ־15 דקות הוא הפסד טכני.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:פאדל: פלאפון נגד משמר 2
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:h2-471c4c3df6-m2@mishmar-padel
 DTSTAMP:20261228T170000Z
 DTSTART:20261228T170000Z
