@@ -146,6 +146,23 @@ TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:h2-4fcdc4f40f-all@mishmar-padel
+DTSTAMP:20261231T170000Z
+DTSTART:20261231T170000Z
+DTEND:20261231T190000Z
+SUMMARY:פאדל: רשות שדות התעופה 1 נגד משמר 1
+LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
+DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
+ ת ערב 2\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
+ טלי בטלפון ובתלבושת מתאימה. איחור של יות
+ ר מ־15 דקות הוא הפסד טכני.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:פאדל: רשות שדות התעופה 1 נגד משמר 1
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:h2-471c4c3df6-all@mishmar-padel
 DTSTAMP:20261228T170000Z
 DTSTART:20261228T170000Z
@@ -487,9 +504,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h3-e5fd10a6b7-all@mishmar-padel
-DTSTAMP:20261223T170000Z
-DTSTART:20261223T170000Z
-DTEND:20261223T190000Z
+DTSTAMP:20261228T170000Z
+DTSTART:20261228T170000Z
+DTEND:20261228T190000Z
 SUMMARY:פאדל: אריות ספקטרלינק נגד משמר 4
 LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
 DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
