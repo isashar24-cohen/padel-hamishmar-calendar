@@ -1,4 +1,5 @@
-# Builds data.json for the public page (index.html): the Mishmar schedule, the three house tables and each game's result.
+# Builds data.json for the public page (index.html): the Mishmar schedule, the three house tables, each Mishmar game's result
+# and every game of the three houses with the official score the league has published.
 # Usage: python3 -I make_public.py DB_DIR OUT_JSON
 #   DB_DIR holds official/, coord/ and score/ exported from the league page's database as <doc_id>.json.
 # Never writes a player's name, phone, email or medical date: only teams, scores and who won each match.
@@ -27,10 +28,13 @@ official, coordd, score = docs("official"), docs("coord"), docs("score")
 coord = {k: v.get("uid") for k, v in coordd.items() if re.fullmatch(r"m[1-6]", k) and isinstance(v.get("uid"), str)}
 ours = lambda t: isinstance(t, str) and t.startswith("משמר")
 marks = {k: v for k, v in ((official.get("marks") or {}).get("games") or {}).items() if isinstance(v, dict) and v.get("st") in ("cancelled", "postponed")}
-games, pending, tables = [], [], {}
+games, pending, tables, house = [], [], {}, {}
 for h in (1, 2, 3):
     d = official.get("h%d" % h) or {}
     tables[str(h)] = [{k: r.get(k) for k in ("pos", "team", "played", "w", "l", "pts")} for r in d.get("table") or [] if isinstance(r, dict)]
+    house[str(h)] = [{"round": g.get("round"), "home": g.get("home"), "away": g.get("away"), "date": g.get("date") if DMY.match(g.get("date") or "") else None,
+                      "score": g["score"] if isinstance(g.get("score"), list) and len(g["score"]) == 2 and all(isint(n) and 0 <= n <= 3 for n in g["score"]) else None,
+                      "tech": g.get("tech") is True} for g in d.get("games") or [] if isinstance(g, dict) and g.get("away")]
     for g in d.get("games") or []:
         if not isinstance(g, dict) or not GID.match(str(g.get("id"))) or not (ours(g.get("home")) or ours(g.get("away"))): continue
         x = {k: g.get(k) for k in ("id", "house", "round", "home", "away", "date", "time", "court")}
@@ -57,7 +61,7 @@ for g in games:
         a = 0 if tech == "A" else 3 if tech == "H" else sum(1 for m in ms if m["w"] == "A")
         if tech or any(m["w"] for m in ms): g["result"] = {"home": h, "away": a, "tech": tech, "m": [] if tech else ms}
 out = {"generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "fetchedAt": (official.get("meta") or {}).get("fetchedAt"),
-       "games": games, "pending": pending, "tables": tables}
+       "games": games, "pending": pending, "tables": tables, "house": house}
 old = json.load(open(sys.argv[2], encoding="utf-8")) if os.path.exists(sys.argv[2]) else None
 if old and {k: v for k, v in old.items() if k != "generatedAt"} == {k: v for k, v in out.items() if k != "generatedAt"}: print("public data: no change")
 else:

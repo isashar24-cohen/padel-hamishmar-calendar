@@ -64,6 +64,9 @@ tr.ours td{background:var(--soft);font-weight:700}
 ol{margin:0;padding-inline-start:20px;font-size:14px}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details.hg{margin-top:12px}
+details.hg summary{cursor:pointer;font-weight:600;padding:4px 0}
+bdi.ours{font-weight:700}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -128,7 +131,15 @@ function viewResults(v){(team==="all"?TEAMS:[team]).forEach(t=>{const c=el("div"
 function viewTables(v){const houses=[...new Set(D.games.filter(mine).map(g=>g.house))].sort();houses.forEach(h=>{const c=el("div","card");c.append(el("h2",null,"בית ערב "+h));
   const t=el("table");const hd=el("tr");[["#",""],["קבוצה","tm"],["מש׳",""],["נצ׳",""],["הפ׳",""],["נק׳",""]].forEach(([x,cl])=>hd.append(el("th",cl,x)));t.append(hd);
   (D.tables[String(h)]||[]).forEach(r=>{const tr=el("tr",ours(r.team)?"ours":"");[r.pos,tidy(r.team),r.played,r.w,r.l,r.pts].forEach((x,i)=>{const td=el("td",i===1?"tm":"num",String(x));tr.append(td)});t.append(tr)});
-  c.append(t);v.append(c)});if(!houses.length)v.append(el("p","note","אין טבלה."))}
+  c.append(t);c.append(houseList(h));v.append(c)});if(!houses.length)v.append(el("p","note","אין טבלה."))}
+function houseList(h){const now=new Date();const day=g=>{const [d,m,y]=g.date.split(".").map(Number);return new Date(y,m-1,d)};
+  const gs=((D.house||{})[String(h)]||[]).filter(g=>g.score||(g.date&&day(g)<now)).sort((a,b)=>(a.date?day(a):0)-(b.date?day(b):0));
+  const det=el("details","hg");det.append(el("summary",null,"כל משחקי הבית ששוחקו ("+gs.filter(g=>g.score).length+" עם תוצאה מתוך "+gs.length+")"));
+  if(!gs.length){det.append(el("p","note","עוד לא שוחקו משחקים בבית הזה."));return det}
+  const L=el("div","list");gs.forEach(g=>{const r=el("div","row");r.style.gridTemplateColumns="44px 1fr auto";const d=g.date?day(g):null;
+    r.append(el("span","num",d?d.getDate()+"."+(d.getMonth()+1):"—"));const tm=el("span");tm.append(el("bdi",ours(g.home)?"t ours":null,tidy(g.home))," נגד ",el("bdi",ours(g.away)?"t ours":null,tidy(g.away)));r.append(tm);
+    r.append(g.score?el("b","num",g.score[1]+":"+g.score[0]+(g.tech?" (ט)":"")):el("span","info","אין תוצאה"));L.append(r)});det.append(L);
+  det.append(el("p","note","מאתר הליגה של הפועל, כפי שהליגה מזינה. המספר הימני שייך לקבוצה הימנית. (ט) הפסד טכני."));return det}
 function viewCal(v){const file=team==="all"?"mishmar-all.ics":"mishmar-"+team.slice(-1)+".ics";const c=el("div","card");
   c.append(el("h2",null,"כל המשחקים של "+(team==="all"?"כל קבוצות משמר":team)+" ביומן שלך"),el("p","note","לחיצה אחת, והמשחקים נכנסים ליומן ומתעדכנים לבד כשהליגה משנה מועד. בוחרים קבוצה למעלה."));
   const p=el("div","pair");const g=el("a","btn primary","Google Calendar");g.href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://"+BASE+file);g.target="_blank";g.rel="noopener";
