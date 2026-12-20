@@ -8,23 +8,6 @@ X-WR-TIMEZONE:Asia/Jerusalem
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:h3-af16011193-m5@mishmar-padel
-DTSTAMP:20261217T170000Z
-DTSTART:20261217T170000Z
-DTEND:20261217T190000Z
-SUMMARY:פאדל: משמר 5 נגד אריות ספקטרלינק
-LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
-DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
- ת ערב 3\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
- טלי בטלפון ובתלבושת מתאימה. איחור של יות
- ר מ־15 דקות הוא הפסד טכני.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:פאדל: משמר 5 נגד אריות ספקטרלינק
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:h3-f60d38a148-m5@mishmar-padel
 DTSTAMP:20261227T170000Z
 DTSTART:20261227T170000Z

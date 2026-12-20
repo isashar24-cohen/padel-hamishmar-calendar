@@ -8,23 +8,6 @@ X-WR-TIMEZONE:Asia/Jerusalem
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:h1-38c304b793-all@mishmar-padel
-DTSTAMP:20261217T170000Z
-DTSTART:20261217T170000Z
-DTEND:20261217T190000Z
-SUMMARY:פאדל: קבוצת לובינסקי נגד משמר 3
-LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
-DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
- ת ערב 1\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
- טלי בטלפון ובתלבושת מתאימה. איחור של יות
- ר מ־15 דקות הוא הפסד טכני.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:פאדל: קבוצת לובינסקי נגד משמר 3
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:h1-c23ea4d05e-all@mishmar-padel
 DTSTAMP:20270107T170000Z
 DTSTART:20270107T170000Z
@@ -96,9 +79,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:h1-745b5273cf-all@mishmar-padel
-DTSTAMP:20270314T170000Z
-DTSTART:20270314T170000Z
-DTEND:20270314T190000Z
+DTSTAMP:20261231T170000Z
+DTSTART:20261231T170000Z
+DTEND:20261231T190000Z
 SUMMARY:פאדל: משמר 3 נגד משטרת ישראל מטאר
 LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
 DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
@@ -142,23 +125,6 @@ DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:פאדל: משמר 3 נגד אל - על 1
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:h2-4fcdc4f40f-all@mishmar-padel
-DTSTAMP:20261231T170000Z
-DTSTART:20261231T170000Z
-DTEND:20261231T190000Z
-SUMMARY:פאדל: רשות שדות התעופה 1 נגד משמר 1
-LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
-DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
- ת ערב 2\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
- טלי בטלפון ובתלבושת מתאימה. איחור של יות
- ר מ־15 דקות הוא הפסד טכני.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:פאדל: רשות שדות התעופה 1 נגד משמר 1
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
@@ -465,23 +431,6 @@ DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:פאדל: משמר 6 נגד נמרים ספקטרלינק
-TRIGGER:-PT3H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:h3-af16011193-all@mishmar-padel
-DTSTAMP:20261217T170000Z
-DTSTART:20261217T170000Z
-DTEND:20261217T190000Z
-SUMMARY:פאדל: משמר 5 נגד אריות ספקטרלינק
-LOCATION:קאנטרי חולון\, רחוב הלוחמים 30\, חולון
-DESCRIPTION:ליגת מקומות העבודה של הפועל ת"א\, בי
- ת ערב 3\, מחזור 1.\nלהגיע עם כרטיס ליגה דיגי
- טלי בטלפון ובתלבושת מתאימה. איחור של יות
- ר מ־15 דקות הוא הפסד טכני.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:פאדל: משמר 5 נגד אריות ספקטרלינק
 TRIGGER:-PT3H
 END:VALARM
 END:VEVENT
